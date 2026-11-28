@@ -898,10 +898,8 @@ export const getCombatEventText = (
       };
     }
     case CombatEventType.TeleportFailure: {
-      let value: string = "...but ";
-      value += "a party member has not visited your last town yet.";
       return {
-        value,
+        value: "...but a party member has not visited your last town yet.",
       };
     }
     case CombatEventType.UseAbility: {
