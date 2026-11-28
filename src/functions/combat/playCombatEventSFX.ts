@@ -197,6 +197,9 @@ const getCombatEventSFXAudioPath = (
     case CombatEventType.SoftenStartFailure: {
       return "sfx/fail";
     }
+    case CombatEventType.TeleportFailure: {
+      return "sfx/fail";
+    }
     case CombatEventType.UseAbility: {
       const useAbilityEvent: CombatUseAbilityEvent =
         combatEvent as CombatUseAbilityEvent;
