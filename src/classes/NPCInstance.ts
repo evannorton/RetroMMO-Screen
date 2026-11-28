@@ -7,7 +7,6 @@ export interface NPCInstanceOptions {
   readonly definition: NPCInstanceDefinition;
   readonly id: string;
 }
-
 export class NPCInstance extends Definable {
   private _direction: Direction;
   private _entityID: string | null = null;

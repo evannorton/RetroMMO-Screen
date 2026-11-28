@@ -41,7 +41,6 @@ import {
   CombatSoftenEndEvent,
   CombatSoftenStartEvent,
   CombatSoftenStartFailureEvent,
-  CombatTeleportFailureEvent,
   CombatUseAbilityEvent,
   CombatUseItemEvent,
 } from "retrommo-types";

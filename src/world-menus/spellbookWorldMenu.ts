@@ -333,9 +333,7 @@ export const spellbookWorldMenu: WorldMenu<
         isForcedWorldUIVisible() === false;
       const getAbilitiesLastPage = (): number =>
         Math.max(
-          Math.floor(
-            (getAbilityIDs().length - 1) / spellbookAbilitiesPerPage,
-          ),
+          Math.floor((getAbilityIDs().length - 1) / spellbookAbilitiesPerPage),
           0,
         );
       const isAbilitiesPaginated = (): boolean =>
