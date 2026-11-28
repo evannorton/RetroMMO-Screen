@@ -3,6 +3,7 @@ import { Chest } from "../classes/Chest";
 import { Constants, Direction } from "retrommo-types";
 import { Enterable } from "../classes/Enterable";
 import { NPC } from "../classes/NPC";
+import { NPCInstance } from "../classes/NPCInstance";
 import { Piano } from "../classes/Piano";
 import { Readable } from "../classes/Readable";
 import { State, createEntity, createSprite } from "pixel-pigeon";
@@ -272,25 +273,30 @@ export const processEntitiesInitialPositions = (): void => {
     });
   }
   for (const position of state.values.initialNPCTilePositions) {
-    const npc: NPC = getDefinable(NPC, position.npcID);
-    npc.position = position.position;
+    const npcInstance: NPCInstance = getDefinable(
+      NPCInstance,
+      position.npcInstanceID,
+    );
+    npcInstance.position = position.position;
+    const npc: NPC = npcInstance.npc;
     const fieldValues: Map<string, unknown> = new Map();
+    fieldValues.set("npcInstanceID", npcInstance.id);
     fieldValues.set("npcID", npc.id);
-    npc.entityID = createEntity({
+    npcInstance.entityID = createEntity({
       fieldValues,
       height: constants["tile-size"],
       layerID: "npcs",
       levelID: position.levelID,
       position: {
-        x: npc.position.x * constants["tile-size"],
-        y: npc.position.y * constants["tile-size"],
+        x: npcInstance.position.x * constants["tile-size"],
+        y: npcInstance.position.y * constants["tile-size"],
       },
       sprites: [
         {
           condition: (): boolean => state.values.worldState !== null,
           spriteID: createSprite({
             animationID: (): string => {
-              switch (npc.direction) {
+              switch (npcInstance.direction) {
                 case Direction.Down:
                   return "IdleDown";
                 case Direction.Left:
@@ -374,13 +380,15 @@ export const processEntitiesInitialPositions = (): void => {
       type: "npc",
       width: constants["tile-size"],
     });
-    npc.indicatorEntityID = createEntity({
+    npcInstance.indicatorEntityID = createEntity({
       height: constants["tile-size"],
       layerID: "npc-indicators",
       levelID: position.levelID,
       position: {
-        x: npc.position.x * constants["tile-size"],
-        y: npc.position.y * constants["tile-size"] - constants["tile-size"],
+        x: npcInstance.position.x * constants["tile-size"],
+        y:
+          npcInstance.position.y * constants["tile-size"] -
+          constants["tile-size"],
       },
       sprites: [
         {

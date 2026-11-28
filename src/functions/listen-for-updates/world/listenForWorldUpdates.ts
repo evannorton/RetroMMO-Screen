@@ -40,6 +40,7 @@ import { MainMenuCharacter } from "../../../classes/MainMenuCharacter";
 import { MarkerType } from "../../../types/MarkerType";
 import { MusicTrack } from "../../../classes/MusicTrack";
 import { NPC } from "../../../classes/NPC";
+import { NPCInstance } from "../../../classes/NPCInstance";
 import { Player } from "../../../classes/Player";
 import {
   State,
@@ -842,8 +843,12 @@ export const listenForWorldUpdates = (): void => {
       const isLeader: boolean =
         worldCharacter.player.character.party.playerIDs[0] ===
         worldCharacter.playerID;
-      const npc: NPC = getDefinable(NPC, update.npcID);
-      npc.direction = update.direction;
+      const npcInstance: NPCInstance = getDefinable(
+        NPCInstance,
+        update.npcInstanceID,
+      );
+      npcInstance.direction = update.direction;
+      const npc: NPC = npcInstance.npc;
       if (update.wasInteracted === true) {
         closeWorldMenus({});
         if (npc.hasDialogue() || npc.hasQuestExchanger()) {

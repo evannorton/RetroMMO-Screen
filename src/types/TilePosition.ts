@@ -23,7 +23,7 @@ export interface InitialNPCExtenderPosition {
 }
 export interface InitialNPCTilePosition {
   readonly levelID: string;
-  readonly npcID: string;
+  readonly npcInstanceID: string;
   readonly position: TilePosition;
 }
 export interface InitialPianoTilePosition {

@@ -27,6 +27,7 @@ import {
   MonsterDefinition,
   MusicTrackDefinition,
   NPCDefinition,
+  NPCInstanceDefinition,
   OutfitDefinition,
   PianoDefinition,
   QuestDefinition,
@@ -75,6 +76,7 @@ import { MilestoneChoice } from "../classes/MilestoneChoice";
 import { Monster } from "../classes/Monster";
 import { MusicTrack } from "../classes/MusicTrack";
 import { NPC } from "../classes/NPC";
+import { NPCInstance } from "../classes/NPCInstance";
 import { Outfit } from "../classes/Outfit";
 import { Piano } from "../classes/Piano";
 import { Quest } from "../classes/Quest";
@@ -362,6 +364,16 @@ export const loadGameData = async (): Promise<void> => {
             gameData[className] as Record<string, NPCDefinition>
           )[id] as NPCDefinition;
           new NPC({
+            definition,
+            id,
+          });
+          break;
+        }
+        case "NPCInstance": {
+          const definition: NPCInstanceDefinition = (
+            gameData[className] as Record<string, NPCInstanceDefinition>
+          )[id] as NPCInstanceDefinition;
+          new NPCInstance({
             definition,
             id,
           });
@@ -662,13 +674,13 @@ export const loadGameData = async (): Promise<void> => {
                       ],
                     });
                   }
-                  if (typeof tilesetTile.npcID !== "undefined") {
+                  if (typeof tilesetTile.npcInstanceID !== "undefined") {
                     state.setValues({
                       initialNPCTilePositions: [
                         ...state.values.initialNPCTilePositions,
                         {
                           levelID: id,
-                          npcID: tilesetTile.npcID,
+                          npcInstanceID: tilesetTile.npcInstanceID,
                           position: {
                             x,
                             y,

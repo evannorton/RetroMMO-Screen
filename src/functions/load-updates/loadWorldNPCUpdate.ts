@@ -1,8 +1,11 @@
-import { NPC } from "../../classes/NPC";
+import { NPCInstance } from "../../classes/NPCInstance";
 import { WorldNPCUpdate } from "retrommo-types";
 import { getDefinable } from "definables";
 
 export const loadWorldNPCUpdate = (worldNPCUpdate: WorldNPCUpdate): void => {
-  const npc: NPC = getDefinable(NPC, worldNPCUpdate.npcID);
-  npc.direction = worldNPCUpdate.direction;
+  const npcInstance: NPCInstance = getDefinable(
+    NPCInstance,
+    worldNPCUpdate.npcInstanceID,
+  );
+  npcInstance.direction = worldNPCUpdate.direction;
 };
