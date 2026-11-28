@@ -898,17 +898,9 @@ export const getCombatEventText = (
       };
     }
     case CombatEventType.TeleportFailure: {
-      const teleportFailureEvent: CombatTeleportFailureEvent =
-        combatEvent as CombatTeleportFailureEvent;
       let value: string = "...but ";
-      const trims: CreateLabelOptionsTextTrim[] = [];
-      trims.push({
-        index: value.length,
-        length: teleportFailureEvent.username.length,
-      });
-      value += `A party member has not visited your last town yet.`;
+      value += "a party member has not visited your last town yet.";
       return {
-        trims,
         value,
       };
     }
