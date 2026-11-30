@@ -1,4 +1,4 @@
-import { Color, ReadableDefinition } from "retrommo-types";
+import { Color, Direction, ReadableDefinition } from "retrommo-types";
 import { Definable } from "definables";
 
 export interface ReadableOptions {
@@ -11,6 +11,7 @@ export class Readable extends Definable {
   private readonly _height: number;
   private readonly _horizontalAlignment: "center" | "left" | "right";
   private readonly _imagePath: string;
+  private readonly _interactDirections?: readonly Direction[];
   private readonly _interactText: string;
 
   public constructor(options: ReadableOptions) {
@@ -20,6 +21,7 @@ export class Readable extends Definable {
     this._height = options.definition.height;
     this._horizontalAlignment = options.definition.horizontalAlignment;
     this._imagePath = options.definition.imagePath;
+    this._interactDirections = options.definition.interactDirections;
     this._interactText = options.definition.interactText;
   }
 
@@ -45,5 +47,16 @@ export class Readable extends Definable {
 
   public get interactText(): string {
     return this._interactText;
+  }
+
+  public allowsInteractionFromDirection(direction: Direction): boolean {
+    let isAllowed: boolean = true;
+    if (
+      typeof this._interactDirections !== "undefined" &&
+      this._interactDirections.length > 0
+    ) {
+      isAllowed = this._interactDirections.includes(direction);
+    }
+    return isAllowed;
   }
 }

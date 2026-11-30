@@ -5,6 +5,7 @@ import {
   getRectangleCollisionData,
 } from "pixel-pigeon";
 import { Constants, Direction } from "retrommo-types";
+import { Readable } from "../classes/Readable";
 import { WorldCharacter } from "../classes/WorldCharacter";
 import { getConstants } from "./getConstants";
 import { getDefinable } from "definables";
@@ -108,6 +109,22 @@ export const getInteractableEntityCollidable = (): EntityCollidable | null => {
     if (entityCollidable.type === "piano") {
       // If the entity is not up from the character, we don't want to interact with it.
       if (worldCharacter.direction !== Direction.Up) {
+        return null;
+      }
+    }
+    if (entityCollidable.type === "readable") {
+      const readableID: unknown = getEntityFieldValue(
+        entityCollidable.entityID,
+        "readableID",
+      );
+      if (typeof readableID !== "string") {
+        throw new Error("No Readable ID.");
+      }
+      const readable: Readable = getDefinable(Readable, readableID);
+      if (
+        readable.allowsInteractionFromDirection(worldCharacter.direction) ===
+        false
+      ) {
         return null;
       }
     }
