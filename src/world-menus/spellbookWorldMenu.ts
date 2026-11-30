@@ -158,16 +158,6 @@ const getMilestoneChoiceIconPalette = (
   return palette;
 };
 
-export const getSpellbookAbility = (i: number): Ability => {
-  const abilityIDs: string[] = getAbilityIDs();
-  const pageOffset: number =
-    spellbookWorldMenu.state.values.abilitiesPage * spellbookAbilitiesPerPage;
-  const abilityID: string | undefined = abilityIDs[i + pageOffset];
-  if (typeof abilityID === "undefined") {
-    throw new Error("Ability ID not found");
-  }
-  return getDefinable(Ability, abilityID);
-};
 export const spellbookWorldMenu: WorldMenu<
   SpellbookWorldMenuOpenOptions,
   SpellbookWorldMenuStateSchema
@@ -185,6 +175,17 @@ export const spellbookWorldMenu: WorldMenu<
         worldState.values.worldCharacterID,
       );
       const gameWidth: number = getGameWidth();
+      const getSpellbookAbility = (i: number): Ability => {
+        const abilityIDs: string[] = getAbilityIDs();
+        const pageOffset: number =
+          spellbookWorldMenu.state.values.abilitiesPage *
+          spellbookAbilitiesPerPage;
+        const abilityID: string | undefined = abilityIDs[i + pageOffset];
+        if (typeof abilityID === "undefined") {
+          throw new Error("Ability ID not found");
+        }
+        return getDefinable(Ability, abilityID);
+      };
       const menuCondition = (): boolean =>
         spellbookWorldMenu.state.values.startedTargetingAt === null &&
         isForcedWorldUIVisible() === false;
